@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dynamic Allocation Dashboard — AI-Integrated</title>
+<meta name="description" content="Real-time budget allocation dashboard with an on-device AI insight engine. No backend, no API keys, deploy anywhere." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- LIVE TICKER -->
+<div class="ticker-bar" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">DA</div>
+      <div class="brand-text">
+        <strong>Allocation Tower</strong>
+        <span>Control Deck</span>
+      </div>
+    </div>
+
+    <nav class="nav-group">
+      <span class="nav-eyebrow">Monitor</span>
+      <button class="nav-item active" data-section="overview"><span class="nav-icon">◈</span> Overview</button>
+      <button class="nav-item" data-section="allocations"><span class="nav-icon">☰</span> Allocations</button>
+      <button class="nav-item" data-section="departments"><span class="nav-icon">▦</span> Departments</button>
+    </nav>
+
+    <nav class="nav-group">
+      <span class="nav-eyebrow">Intelligence</span>
+      <button class="nav-item" data-section="ai"><span class="nav-icon">✦</span> AI Insights</button>
+    </nav>
+
+    <nav class="nav-group">
+      <span class="nav-eyebrow">System</span>
+      <button class="nav-item" data-section="settings"><span class="nav-icon">⚙</span> Settings</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      On-device AI engine · no external API calls · deploy anywhere as static files.
+    </div>
+  </aside>
+
+  <div>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div>
+          <h1>Dynamic Allocation Dashboard</h1>
+          <div class="topbar-sub">Auto-syncing budget allocations · AI-assisted recommendations</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="live-indicator">
+          <span class="live-dot" id="liveDot"></span>
+          <span id="lastSync">Synced —</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+          <span id="themeIcon">☾</span> <span id="themeLabel">Dark</span>
+        </button>
+        <button class="btn btn-primary" id="addAllocationBtn">+ Add Allocation</button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ===================== OVERVIEW ===================== -->
+      <section class="section active" id="overview">
+        <div class="section-head">
+          <div>
+            <h2>Overview</h2>
+            <p>Live snapshot of every tracked budget, refreshed automatically as source records change.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm" id="manualRefreshBtn">⟳ Refresh now</button>
+            <button class="btn btn-sm" id="toggleRefreshBtn">⏸ Pause live sync</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card c-blue">
+            <div class="kpi-label">Total Allocated</div>
+            <div class="kpi-value mono" id="kpiAllocated">—</div>
+            <div class="kpi-foot">Across all departments</div>
+          </div>
+          <div class="kpi-card c-cyan">
+            <div class="kpi-label">Total Utilized</div>
+            <div class="kpi-value mono" id="kpiUtilized">—</div>
+            <div class="kpi-foot">Spend to date</div>
+          </div>
+          <div class="kpi-card c-amber">
+            <div class="kpi-label">Remaining Budget</div>
+            <div class="kpi-value mono" id="kpiVariance">—</div>
+            <div class="kpi-foot">Allocated minus utilized</div>
+          </div>
+          <div class="kpi-card c-red">
+            <div class="kpi-label">Over Budget</div>
+            <div class="kpi-value mono" id="kpiOverBudget">—</div>
+            <div class="kpi-foot">Departments past 100%</div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel gauge-panel">
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 160 160">
+                <circle class="gauge-track" cx="80" cy="80" r="70"></circle>
+                <circle class="gauge-arc" id="gaugeArc" cx="80" cy="80" r="70"></circle>
+                <circle class="gauge-over-arc" id="gaugeOverArc" cx="80" cy="80" r="70"></circle>
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-value mono" id="gaugeValue">0%</div>
+                <div class="text-dim" style="margin-top:2px;">utilized</div>
+              </div>
+            </div>
+            <div class="gauge-caption">Overall portfolio utilization across every allocated budget, updated on each live sync.</div>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="panel-title">
+              <h3>Utilization trend</h3>
+              <span class="text-dim">Aggregate, last 12 periods</span>
+            </div>
+            <div class="chart-box"><canvas id="trendChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="panel chart-panel">
+            <div class="panel-title">
+              <h3>Allocated vs. utilized</h3>
+              <span class="text-dim">By department</span>
+            </div>
+            <div class="chart-box"><canvas id="barChart"></canvas></div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-title">
+              <h3>Budget share</h3>
+              <span class="text-dim">Allocation split</span>
+            </div>
+            <div class="chart-box"><canvas id="donutChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <h3>Recent activity</h3>
+              <span class="text-dim">Live change feed</span>
+            </div>
+            <ul class="activity-list" id="activityFeed"></ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <h3>Quick actions</h3>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-block" id="addAllocationBtn2">+ Add allocation record</button>
+              <button class="btn btn-block" id="exportBtnOverview" onclick="exportCSV()">⭳ Export current view (CSV)</button>
+              <button class="btn btn-block" onclick="switchSection('ai')">✦ View AI insights</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ALLOCATIONS ===================== -->
+      <section class="section" id="allocations">
+        <div class="section-head">
+          <div>
+            <h2>Allocations</h2>
+            <p>Every budget record from the source database. Add, edit, filter, or export.</p>
+          </div>
+          <span class="text-dim mono" id="rowCount"></span>
+        </div>
+
+        <div class="panel">
+          <div class="table-toolbar">
+            <input class="search-input" id="searchInput" type="text" placeholder="Search by department or owner…" />
+            <select class="select-input" id="filterDepartment"></select>
+            <button class="btn btn-sm" id="exportBtn">⭳ Export CSV</button>
+            <button class="btn btn-sm btn-primary" onclick="openModal()">+ Add</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Allocated</th>
+                  <th>Utilized</th>
+                  <th>Utilization</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="allocationTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== DEPARTMENTS ===================== -->
+      <section class="section" id="departments">
+        <div class="section-head">
+          <div>
+            <h2>Departments</h2>
+            <p>Per-department snapshot cards with live utilization bars.</p>
+          </div>
+        </div>
+        <div class="department-grid" id="departmentGrid"></div>
+      </section>
+
+      <!-- ===================== AI INSIGHTS ===================== -->
+      <section class="section" id="ai">
+        <div class="section-head">
+          <div>
+            <h2>AI Insights</h2>
+            <p>
+              <span class="ai-badge">✦ On-device engine — no external API</span><br>
+              Heuristic analysis of current allocation data, generated locally in your browser.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="text-dim" id="aiLastRun"></span>
+            <button class="btn btn-sm btn-primary" id="generateInsightsBtn">✦ Generate insights</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ai-list" id="aiInsightsList"></div>
+        </div>
+      </section>
+
+      <!-- ===================== SETTINGS ===================== -->
+      <section class="section" id="settings">
+        <div class="section-head">
+          <div>
+            <h2>Settings</h2>
+            <p>Control how the dashboard syncs, notifies, and resets.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-title"><h3>Live sync</h3></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Refresh interval</div>
+                <div class="setting-desc">How often simulated source data updates</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input type="range" id="refreshIntervalSlider" min="2" max="20" step="1" />
+                <span class="mono" id="refreshIntervalLabel">5s</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Desktop notifications</div>
+                <div class="setting-desc">Toast alerts for budget threshold events</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifyToggle" />
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><h3>Data</h3></div>
+            <p class="text-dim" style="margin-top:-6px;">Reset the dataset back to its original baseline snapshot. This clears all manual edits and activity history.</p>
+            <button class="btn" id="resetDataBtn">↺ Reset to baseline</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><h3>About this build</h3></div>
+            <p class="text-dim" style="margin-top:-6px;line-height:1.6;">
+              Static, front-end-only dashboard. Auto-refresh simulates a live source-database feed;
+              in production, swap <span class="mono">simulateSourceChange()</span> in <span class="mono">data.js</span>
+              for your real data connection (REST poll, WebSocket, or Power BI push dataset).
+              The AI panel is a deterministic local heuristic engine — no keys, no network calls, safe to deploy anywhere static files are served.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Allocation</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <form id="allocationForm">
+      <div class="modal-body">
+        <div class="field">
+          <label for="fieldDepartment">Department</label>
+          <select id="fieldDepartment" required></select>
+        </div>
+        <div class="field">
+          <label for="fieldAllocated">Allocated budget ($)</label>
+          <input id="fieldAllocated" type="number" min="1" step="1" required placeholder="e.g. 150000" />
+        </div>
+        <div class="field">
+          <label for="fieldUtilized">Utilized so far ($)</label>
+          <input id="fieldUtilized" type="number" min="0" step="1" placeholder="e.g. 62000" />
+        </div>
+        <div class="field">
+          <label for="fieldOwner">Owner</label>
+          <input id="fieldOwner" type="text" placeholder="e.g. J. Alvarez" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="modalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save allocation</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script src="ai.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

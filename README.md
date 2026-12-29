@@ -13,6 +13,18 @@
 </details>
 
 
+<table>
+<tr><td colspan="5" align="center"><strong>ALLOCATION CONTROL / LIVE REPOSITORY PULSE</strong><br><sub>Project-level counters and activity, not account-wide profile totals.</sub></td></tr>
+<tr><td colspan="5" align="center"><a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/stargazers"><img src="https://img.shields.io/github/stars/NJ108-cell/Dynamic-Allocation-Dashboard?style=for-the-badge&amp;color=F59E0B&amp;logo=github&amp;logoColor=white" alt="Dynamic-Allocation-Dashboard Stars"></a> <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/network/members"><img src="https://img.shields.io/github/forks/NJ108-cell/Dynamic-Allocation-Dashboard?style=for-the-badge&amp;color=F59E0B&amp;logo=github&amp;logoColor=white" alt="Dynamic-Allocation-Dashboard Forks"></a> <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/issues"><img src="https://img.shields.io/github/issues/NJ108-cell/Dynamic-Allocation-Dashboard?style=for-the-badge&amp;color=F59E0B&amp;logo=github&amp;logoColor=white" alt="Dynamic-Allocation-Dashboard Issues"></a> <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/graphs/contributors"><img src="https://img.shields.io/github/contributors/NJ108-cell/Dynamic-Allocation-Dashboard?style=for-the-badge&amp;color=F59E0B&amp;logo=github&amp;logoColor=white" alt="Dynamic-Allocation-Dashboard Contributors"></a> <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/pulse"><img src="https://img.shields.io/github/commit-activity/m/NJ108-cell/Dynamic-Allocation-Dashboard?style=for-the-badge&amp;color=F59E0B&amp;logo=github&amp;logoColor=white" alt="Dynamic-Allocation-Dashboard Monthly commits"></a></td></tr>
+<tr><td colspan="5" align="center"><a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/pulse">Activity timeline</a> · <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/graphs/languages">Language mix</a> · <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/graphs/contributors">Contributor graph</a> · <a href="https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/issues">Issue tracker</a></td></tr>
+</table>
+
+<details><summary>Explore the live project dashboard</summary>
+
+[Repository overview](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard) · [Commit history](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/commits) · [Release history](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/releases)
+
+</details>
+
 ## Overview
 
 This self-contained dashboard manages budget and resource allocation records in the browser.  

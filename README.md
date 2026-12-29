@@ -1,8 +1,43 @@
-# Dynamic Allocation Dashboard (AI-Integrated)
+# Dynamic Allocation Dashboard
 
-A self-contained, static budget/resource allocation dashboard: live auto-refresh,
-an on-device AI insight engine, a dark/light theme toggle, and full CRUD on
-allocation records. **No backend, no database, no API integration required.**
+[![Stars](https://img.shields.io/github/stars/NJ108-cell/Dynamic-Allocation-Dashboard?style=flat-square)](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/stargazers) [![Last commit](https://img.shields.io/github/last-commit/NJ108-cell/Dynamic-Allocation-Dashboard?style=flat-square&branch=main)](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/commits/main) [![Primary language](https://img.shields.io/github/languages/top/NJ108-cell/Dynamic-Allocation-Dashboard?style=flat-square)](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard)
+
+**Project dashboard:** [Repository](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard) · [Issues](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/issues) · [Commits](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/commits/main) · [Releases](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/releases)
+
+[Overview](#overview) · [Features](#features) · [Technology stack](#technology-stack) · [Getting started](#getting-started) · [Usage](#usage) · [Contributing](#contributing) · [Detailed documentation](#detailed-documentation)
+
+## Overview
+
+This self-contained dashboard manages budget and resource allocation records in the browser.  
+It includes automatic refresh behavior, an on-device insight experience, and a theme toggle.  
+The documented implementation does not require a backend, database, or external API.  
+
+## Features
+
+- Create, edit, and remove allocation records.
+- View refreshed dashboard information and local insights.
+- Switch the interface between dark and light themes.
+
+## Technology stack
+
+- **Languages / implementation:** CSS, HTML, JavaScript.
+- **Frameworks and services:** Refer to the detailed project documentation; no additional dependencies are asserted here.
+
+## Getting started
+
+Run the static files locally or deploy the folder as described in the detailed documentation.
+
+## Usage
+
+Open the dashboard in a browser and use its allocation controls, refresh behavior, and theme toggle.
+
+## Contributing
+
+1. Open an issue describing the proposed change or problem.
+2. Submit focused changes with a clear description and verification notes.
+3. Keep configuration and credentials out of commits.
+
+## Detailed documentation
 
 ## Files (all in this one folder — this IS your web root)
 

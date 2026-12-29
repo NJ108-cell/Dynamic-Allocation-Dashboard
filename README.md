@@ -4,7 +4,14 @@
 
 **Project dashboard:** [Repository](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard) · [Issues](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/issues) · [Commits](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/commits/main) · [Releases](https://github.com/NJ108-cell/Dynamic-Allocation-Dashboard/releases)
 
-[Overview](#overview) · [Features](#features) · [Technology stack](#technology-stack) · [Getting started](#getting-started) · [Usage](#usage) · [Contributing](#contributing) · [Detailed documentation](#detailed-documentation)
+<table><tr><td><strong>ALLOCATION CONTROL ROOM</strong><br>Turn live operational inputs into a clearer view of where work should go next.</td></tr><tr><td><code>INPUTS</code> &gt; <code>ALLOCATION LOGIC</code> &gt; <code>LIVE DASHBOARD</code></td></tr></table>
+
+<details><summary>Expand the operator console map</summary>
+
+[Dashboard details](#features--working-controls) · [Data behavior](#how-live-data-works) · [Local run](#run-it-locally)
+
+</details>
+
 
 ## Overview
 
